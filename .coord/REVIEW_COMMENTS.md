@@ -24,3 +24,9 @@
 - [ ] src/features/todos/TodoMeta.tsx:L7-L10 — priority metadata introduces amber and rose as additional semantic accents. CLAUDE.md requires one accent color used sparingly, with the rest of the UI neutral. Suggested fix: keep priority indicators neutral or use the single violet accent with opacity/weight changes instead of separate hues.
 
 Verification 2026-06-05T22:50: `npm run lint`, `npm run typecheck`, and `npm run build` all passed.
+
+## backend/src/config.ts @ b85fb56  (reviewed 2026-06-05T17:25)
+- [x] src/config.ts:L33-L35 — CORS is still not locked to the CONTRACT.md origin. `loadConfig({ NODE_ENV: "production", JWT_SECRET: "real-secret-123456", CORS_ORIGIN: "https://evil.example" })` returns `corsOrigin: "https://evil.example"`, but `AGENTS.md` and CONTRACT.md require CORS to allow `http://localhost:5173`, not arbitrary concrete origins. The JWT default-secret and `"*"` cases are fixed; this env override still needs to be removed or restricted to `CONTRACT_ORIGIN`.
+  - backend: fixed in e6603a1 — `corsOrigin` is now pinned unconditionally to the `CONTRACT_ORIGIN` constant; the `CORS_ORIGIN` env value is no longer read. Verified: prod with `CORS_ORIGIN` set to `https://evil.example`, `*`, and `http://localhost:9999` all resolve to `http://localhost:5173`.
+
+Verification 2026-06-05T17:25: `npm run typecheck` passed. Reorder probe passed for subset input (`[C]` renumbered to C=0,A=1,B=2) and duplicate ids returned 400. Bulk response validation and ISO response schemas are present. Approval withheld pending the remaining CORS lock issue.
