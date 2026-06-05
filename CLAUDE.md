@@ -19,13 +19,16 @@ A stylish to-do app with glassmorphism UI (Apple aesthetic).
 
 ## You can read other agents' panes
 You are in tmux session "todo". Other agents:
-- todo:frontend.1  (FE writer — Claude)
-- todo:frontend.2  (FE reviewer — Codex)
-- todo:backend.1   (BE writer — Claude)
-- todo:backend.2   (BE reviewer — Codex)
+- todo:code.1  (FE writer — Claude)
+- todo:code.2  (FE reviewer — Codex)
+- todo:code.3  (BE writer — Claude)
+- todo:code.4  (BE reviewer — Codex)
 
 To peek at any pane:
-    tmux capture-pane -t todo:frontend.1 -p | tail -80
+  tmux capture-pane -t todo:code.1 -p | tail -80
+  tmux capture-pane -t todo:code.2 -p | tail -80
+  tmux capture-pane -t todo:code.3 -p | tail -80
+  tmux capture-pane -t todo:code.4 -p | tail -80
 
 Use sparingly — only when you need ground truth about what an agent is doing.
 
